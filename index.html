@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Friendship Day, Sayani! ✨</title>
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@300;400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff3b6c;
+      --secondary: #8a2be2;
+      --accent: #ffb703;
+      --glass-bg: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.45);
+      --text-dark: #1e112a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #ff758c, #ff7eb3, #7f7fd5, #86a8e7, #99f2c8);
+      background-size: 400% 400%;
+      animation: gradientBG 18s ease infinite;
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 4rem;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Background Floating Hearts */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart-particle {
+      position: absolute;
+      bottom: -10vh;
+      font-size: 1.5rem;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    header {
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 3.2rem;
+      color: #ffffff;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.95);
+      background: rgba(0, 0, 0, 0.15);
+      display: inline-block;
+      padding: 0.4rem 1.4rem;
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Glassmorphism Card Style */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.18);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .glass-card h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      margin-bottom: 1rem;
+    }
+
+    .glass-card p {
+      font-size: 1.05rem;
+      color: #2a1538;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    /* Music Player Bar */
+    .music-player {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      margin-top: 1rem;
+      display: inline-flex;
+    }
+
+    .music-btn {
+      background: var(--primary);
+      border: none;
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(255, 59, 108, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Counter Styling */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.8rem;
+    }
+
+    .counter-box {
+      background: rgba(255, 255, 255, 0.45);
+      padding: 1.2rem 0.8rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .counter-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .counter-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      color: #4a2862;
+    }
+
+    /* Memory Jar / Quiz Feature */
+    .quiz-option {
+      background: rgba(255, 255, 255, 0.5);
+      border: 2px solid transparent;
+      padding: 1rem;
+      margin: 0.6rem 0;
+      border-radius: 16px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .quiz-option:hover {
+      background: rgba(255, 255, 255, 0.8);
+      transform: translateY(-2px);
+    }
+
+    .quiz-option.correct {
+      background: #c8e6c9;
+      border-color: #4caf50;
+      color: #1b5e20;
+    }
+
+    .quiz-option.wrong {
+      background: #ffcdd2;
+      border-color: #ef5350;
+      color: #b71c1c;
+    }
+
+    /* Photo Slider Placeholders */
+    .gallery {
+      display: flex;
+      gap: 1.2rem;
+      overflow-x: auto;
+      padding: 1rem 0;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+
+    .gallery-card {
+      min-width: 260px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      padding: 0.8rem;
+      scroll-snap-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 320px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      margin-top: 0.8rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #331545;
+    }
+
+    /* Virtual Envelope Feature */
+    .envelope-container {
+      cursor: pointer;
+      display: inline-block;
+      margin-top: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .envelope-container:hover {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .envelope-icon {
+      font-size: 4.5rem;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+    }
+
+    .letter-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s;
+      opacity: 0;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 0 2rem;
+      margin-top: 1.5rem;
+      text-align: left;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .letter-content.open {
+      max-height: 600px;
+      opacity: 1;
+      padding: 2rem;
+    }
+
+    .handwritten {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #d81b60;
+      margin-bottom: 1rem;
+    }
+
+    /* Interactive Buttons */
+    .btn-celebrate {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 1.1rem 2.8rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 25px rgba(255, 59, 108, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-celebrate:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 10px 30px rgba(255, 59, 108, 0.6);
+    }
+
+    footer {
+      text-align: center;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.05rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Background Hearts -->
+  <div class="floating-hearts" id="hearts-container"></div>
+
+  <header>
+    <h1>Happy Friendship Day, Sayani! ✨</h1>
+    <p class="subtitle">Specially Crafted with ❤️ by Rounak | V3.0 Edition 🚀</p>
+    
+    <!-- Audio Player -->
+    <div style="margin-top: 1.5rem;">
+      <div class="music-player">
+        <span>🎵 Play Background Vibes</span>
+        <button class="music-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+      </div>
+      <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mp3">
+      </audio>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Counter Section -->
+    <div class="glass-card">
+      <h2>⏳ Friendship Counter</h2>
+      <p>Counting every moment of our awesome journey together!</p>
+      <div class="counter-grid">
+        <div class="counter-box">
+          <div class="counter-num" id="days">0</div>
+          <div class="counter-label">Days</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="hours">0</div>
+          <div class="counter-label">Hours</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="minutes">0</div>
+          <div class="counter-label">Minutes</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num">♾️</div>
+          <div class="counter-label">Memories</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Mini-Quiz / Inside Joke -->
+    <div class="glass-card">
+      <h2>🧩 Quick Friendship Quiz!</h2>
+      <p>Who is more likely to order food late at night?</p>
+      <div style="margin-top: 1rem;">
+        <div class="quiz-option" onclick="checkQuiz(this, false)">Rounak 🍕</div>
+        <div class="quiz-option" onclick="checkQuiz(this, true)">Sayani 🧋 (100% Correct!)</div>
+        <div class="quiz-option" onclick="checkQuiz(this, false)">Both equally 🍔</div>
+      </div>
+      <p id="quiz-result" style="margin-top: 1rem; font-weight: bold; color: var(--primary);"></p>
+    </div>
+
+    <!-- Photo Gallery / Memory Lane -->
+    <div class="glass-card">
+      <h2>📸 Memory Wall</h2>
+      <p>Swipe through some of our favorite captured memories!</p>
+      <div class="gallery">
+        <div class="gallery-card">
+          <img class="gallery-img" src="images/photo1.jpg" alt="Memory 1">
+          <div class="gallery-caption">Unforgettable Days 🌟</div>
+        </div>
+        <div class="gallery-card">
+          <img class="gallery-img" src="images/photo2.jpg" alt="Memory 2">
+          <div class="gallery-caption">Crazy Conversations 😂</div>
+        </div>
+        <div class="gallery-card">
+          <img class="gallery-img" src="images/photo3.jpg" alt="Memory 3">
+          <div class="gallery-caption">Best Friends Forever 💖</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Letter Envelope -->
+    <div class="glass-card">
+      <h2>💌 Confidential Friendship Note</h2>
+      <p>Tap the envelope below to reveal a secret note from Rounak!</p>
+      <div class="envelope-container" onclick="toggleLetter()">
+        <div class="envelope-icon" id="env-icon">✉️</div>
+      </div>
+      
+      <div class="letter-content" id="letter">
+        <div class="handwritten">Dear Sayani,</div>
+        <p>I wanted to create something special for you to celebrate our friendship. Having you in my life is truly a blessing — from all the deep conversations to the random jokes that make no sense to anyone else!</p><br>
+        <p>Thank you for being such an reliable, supportive, and amazing best friend. No matter where life takes us, this friendship is staying solid forever.</p><br>
+        <p>Happy Friendship Day! 🎉✨</p><br>
+        <p style="text-align: right; font-weight: bold;">— Yours, Rounak 💫</p>
+      </div>
+    </div>
+
+    <!-- Grand Finale Celebration -->
+    <div class="glass-card" style="margin-bottom: 3rem;">
+      <h2>🎉 Mega Celebration Blast</h2>
+      <p style="margin-bottom: 1.5rem;">Press the button to unleash the Friendship Day celebration!</p>
+      <button class="btn-celebrate" onclick="megaCelebration()">Party Time! 🚀✨</button>
+    </div>
+
+  </div>
+
+  <footer>
+    Made with ❤️ by <strong>Rounak</strong> for <strong>Sayani</strong> | Happy Friendship Day 🎈
+  </footer>
+
+  <script>
+    // ==========================================
+    // CONFIGURATION (Edit your date here)
+    // ==========================================
+    const START_DATE = '2023-01-01T00:00:00'; // Change to YYYY-MM-DD format
+
+    // Audio Player Toggle
+    function toggleMusic() {
+      const audio = document.getElementById('bgMusic');
+      const btn = document.getElementById('playBtn');
+      if (audio.paused) {
+        audio.play();
+        btn.innerText = '⏸';
+      } else {
+        audio.pause();
+        btn.innerText = '▶';
+      }
+    }
+
+    // Toggle Virtual Letter
+    function toggleLetter() {
+      const letter = document.getElementById('letter');
+      const icon = document.getElementById('env-icon');
+      
+      letter.classList.toggle('open');
+      if (letter.classList.contains('open')) {
+        icon.innerText = '📂';
+        fireConfetti();
+      } else {
+        icon.innerText = '✉️';
+      }
+    }
+
+    // Quiz Interaction
+    function checkQuiz(element, isCorrect) {
+      const result = document.getElementById('quiz-result');
+      if (isCorrect) {
+        element.classList.add('correct');
+        result.innerText = "Bingo! You guessed it right! 🎉";
+        fireConfetti();
+      } else {
+        element.classList.add('wrong');
+        result.innerText = "Oops! Try again 😄";
+      }
+    }
+
+    // Confetti Cannon
+    function fireConfetti() {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+
+    // Mega Celebration Fireworks
+    function megaCelebration() {
+      var duration = 3 * 1000;
+      var end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 7,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 7,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+    }
+
+    // Dynamic Friendship Counter
+    const startDate = new Date(START_DATE); 
+    
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+      
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor(diff / (1000 * 60));
+
+      document.getElementById('days').innerText = isNaN(days) ? 0 : days;
+      document.getElementById('hours').innerText = isNaN(hours) ? 0 : hours;
+      document.getElementById('minutes').innerText = isNaN(minutes) ? 0 : minutes;
+    }
+    
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // Generate Floating Background Hearts
+    const heartsContainer = document.getElementById('hearts-container');
+    const heartSymbols = ['💖', '💕', '✨', '🌸', '💛'];
+    
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart-particle';
+      heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      heart.style.animationDelay = (Math.random() * 5) + 's';
+      heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+      heartsContainer.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
